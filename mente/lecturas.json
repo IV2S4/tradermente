@@ -1,0 +1,17 @@
+[
+ {"id":"leida_media_200","nombre":"Cruce de la media de 200","ritmo":"swing","stop_atr":5,"idea":"Comprar cuando el precio cruza hacia arriba su media de 200 días; salir cuando la pierde.",
+  "entrada":[["precio","cruza_arriba","sma:200"]],"salida":[["precio","<","sma:200"]],
+  "fuente":"Quantified Strategies","url":"https://quantifiedstrategies.substack.com/p/200-day-moving-average-trading-strategy-dd3"},
+ {"id":"leida_cruz_dorada","nombre":"Cruz dorada 50/200","ritmo":"swing","stop_atr":6,"idea":"La media de 50 días cruza por encima de la de 200.",
+  "entrada":[["sma:50","cruza_arriba","sma:200"]],"salida":[["sma:50","cruza_abajo","sma:200"]],
+  "fuente":"Quantified Strategies","url":"https://quantifiedstrategies.substack.com/p/golden-cross-trading-strategy-guidebacktest-753"},
+ {"id":"leida_tortugas_55","nombre":"Tortugas 55/20","ritmo":"swing","stop_atr":2,"idea":"El sistema largo de las Tortugas: comprar el máximo de 55 días y salir en el mínimo de 20.",
+  "entrada":[["precio",">","max:55"]],"salida":[["precio","<","min:20"]],
+  "fuente":"StrategyQuant","url":"https://strategyquant.com/es/blog/from-the-turtles-to-today-how-a-40-year-old-strategy-still-works/"},
+ {"id":"leida_bollinger_rsi","nombre":"Bollinger + RSI","ritmo":"swing","stop_atr":3,"max_velas":20,"idea":"Comprar el exceso por debajo de la banda baja con RSI bajo y salir en la media.",
+  "entrada":[["precio","<","banda_baja:20"],["rsi:14","<",30]],"salida":[["precio",">","sma:20"]],
+  "fuente":"Quant Factory","url":"https://medium.com/quant-factory/backtesting-popular-strategies-from-youtube-5-cbbf5f91e75a"},
+ {"id":"leida_rsi2_media10","nombre":"RSI de 2 con salida en media de 10","ritmo":"swing","stop_atr":4,"max_velas":15,"idea":"Caída corta dentro de una tendencia de subida, saliendo un poco más tarde.",
+  "entrada":[["precio",">","sma:200"],["rsi:2","<",10]],"salida":[["precio",">","sma:10"]],
+  "fuente":"RSI Strategy Guide","url":"https://www.scribd.com/document/460652919/RSI-Strategy-Guide-pdf"}
+]

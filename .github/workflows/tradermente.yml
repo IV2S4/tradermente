@@ -1,0 +1,94 @@
+name: TraderMente
+run-name: ${{ github.event_name == 'schedule' && 'Revisión automática' || 'Orden tuya' }}
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+    inputs:
+      orden:
+        description: "¿Qué quieres que haga?"
+        type: choice
+        default: revisar
+        options: [revisar, pausar, seguir, estudiar, quitar el freno]
+      video:
+        description: "Enlace de YouTube para enseñarle (opcional)"
+        type: string
+        required: false
+
+# Una revision a la vez: dos juntas podrian pisarse la memoria
+concurrency:
+  group: tradermente
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+  pages: write
+  id-token: write
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    env:
+      TZ: America/Puerto_Rico
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Traer la memoria
+        run: |
+          mkdir -p data
+          git fetch --depth 1 origin memoria
+          git show FETCH_HEAD:mente.db > data/mente.db
+          cp data/mente.db antes.db
+          git show FETCH_HEAD:respaldo.db > respaldo.db 2>/dev/null || cp data/mente.db respaldo.db
+          git show FETCH_HEAD:respaldo.dia > respaldo.dia 2>/dev/null || echo nada > respaldo.dia
+
+      - name: Revisar el mercado
+        env:
+          ORDEN: ${{ inputs.orden }}
+          VIDEO: ${{ inputs.video }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 -X utf8 nube.py
+
+      - name: Guardar la memoria
+        run: |
+          hoy=$(date +%F)
+          m=$(mktemp -d)
+          # un respaldo por dia: la memoria como estaba al empezar el dia
+          if [ "$(cat respaldo.dia)" != "$hoy" ]; then cp antes.db "$m/respaldo.db"; else cp respaldo.db "$m/respaldo.db"; fi
+          echo "$hoy" > "$m/respaldo.dia"
+          cp memoria-nueva.db "$m/mente.db"
+          cd "$m"
+          git init -q -b memoria
+          git config user.name "TraderMente"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Memoria $(date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" memoria && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+          retention-days: 1
+
+      - name: Publicar la página
+        id: pagina
+        uses: actions/deploy-pages@v4
+
+      - name: Mantener vivo el horario
+        # GitHub apaga los horarios de proyectos sin actividad; esto lo renueva
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/tradermente.yml/enable"

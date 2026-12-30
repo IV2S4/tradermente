@@ -1,0 +1,26 @@
+TRADERMENTE - ecosistema de trading con dinero SIMULADO
+
+COMO SE USA
+1. Doble clic en INICIAR.bat. Se abre una ventana negra y el panel en tu navegador.
+2. Mientras la ventana negra este abierta, trabaja. Si la cierras, se detiene y al volver continua donde iba.
+
+PARA DARLE CEREBRO DE IA (videos y noticias)
+1. Saca una llave gratis en https://aistudio.google.com/apikey
+2. Abre el archivo .env con el Bloc de notas y pegala despues de GEMINI_API_KEY=
+3. Guarda. No hace falta reiniciar.
+
+TELEGRAM (opcional)
+Crea un bot nuevo con @BotFather, escribele "hola", y pon TELEGRAM_TOKEN y TELEGRAM_CHAT_ID en .env
+
+QUE ES CADA COSA
+config.json      activos, dinero simulado, comisiones y limites del guardia
+data\mente.db    su memoria: no la borres o empieza de cero
+pruebas.py       comprueba que el motor funciona (python pruebas.py)
+
+IMPORTANTE
+No puede usar dinero real: no tiene ninguna conexion para comprar de verdad.
+No es asesoria financiera. Que algo haya funcionado antes no garantiza nada despues.
+
+EN LA NUBE
+Desde que existe data\nube.txt, el bot trabaja en GitHub y INICIAR.bat solo abre su pagina.
+Para correrlo en esta PC otra vez: python bot.py local (usa la memoria vieja de esta PC).

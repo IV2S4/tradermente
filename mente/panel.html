@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraderMente</title>
+<style>
+:root{color-scheme:dark;--fondo:#121316;--caja:#191919;--alta:#232326;--raya:#303034;--t1:#efefef;--t2:#a4a4a8;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--bien:#0aac23;--mal:#eb6263;--ojo:#fbb315;
+--num:"Bahnschrift","DIN Alternate","Roboto Condensed","Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--fondo);color:var(--t1);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header .in{max-width:1180px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--raya);position:sticky;top:0;background:var(--fondo);z-index:5}
+.sup{display:flex;align-items:center;gap:14px;padding:14px 0 6px;flex-wrap:wrap}
+h1{font:600 21px var(--num);margin:0}h2{font:600 18px var(--num);margin:30px 0 10px}h3{font:600 15px var(--num);margin:0}
+.sim{border:1px solid var(--s4);color:var(--ojo);border-radius:4px;padding:1px 8px;font-size:12.5px}
+.est{color:var(--t2);font-size:13.5px;margin-left:auto}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--t2);padding:9px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--t1);border-color:var(--t1)}
+button.b{background:var(--alta);border:1px solid var(--raya);color:var(--t1);border-radius:6px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+button.b:hover{border-color:var(--t2)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.caja{background:var(--caja);border:1px solid var(--raya);border-radius:8px;padding:16px}
+.cab{display:grid;grid-template-columns:minmax(230px,1fr) 2.4fr;gap:14px;margin-top:22px}
+.gran{font:600 46px/1.05 var(--num)}.sub{color:var(--t2);font-size:13.5px}
+dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:14px}dt{color:var(--t2)}dd{margin:0;text-align:right;font-family:var(--num)}
+.mas{color:var(--bien)}.men{color:var(--mal)}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--t2);font-weight:400;font-size:13px;padding:7px 10px;border-bottom:1px solid var(--raya);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--raya);vertical-align:top}td.n,th.n{text-align:right;font-family:var(--num);white-space:nowrap}
+.aviso{border:1px solid var(--s4);border-radius:8px;padding:12px 15px;margin-top:16px}.aviso.rojo{border-color:var(--mal)}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select,input{background:var(--alta);color:var(--t1);border:1px solid var(--raya);border-radius:6px;padding:8px 10px;font:inherit}
+input{flex:1;min-width:220px}.vacio{color:var(--t2);padding:18px 0}
+.nota{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.lista{display:grid;gap:10px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details summary{cursor:pointer}ul{margin:6px 0;padding-left:20px}
+.dia{display:grid;grid-template-columns:92px 1fr;gap:4px 12px;font-size:14px}.dia time{color:var(--t2);font-size:13px}
+.barra{height:8px;background:var(--alta);border-radius:4px;overflow:hidden;min-width:90px}.barra i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.ley{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--t2);margin-bottom:6px}.ley i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+svg{display:block;width:100%}svg text{fill:var(--t2);font:12px var(--num)}
+.gr{position:relative}.tip{position:absolute;pointer-events:none;background:var(--alta);border:1px solid var(--raya);border-radius:6px;padding:7px 10px;font-size:13px;display:none;white-space:nowrap;z-index:3}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--t1);color:#121316;border-radius:6px;padding:10px 16px;display:none;max-width:90vw;z-index:9}
+footer{color:var(--t2);font-size:13px;margin:36px 0 50px;max-width:75ch}
+@media(max-width:820px){.cab,.dos{grid-template-columns:1fr}.est{margin-left:0;width:100%}.gran{font-size:40px}main,header .in{padding:0 16px}}
+.lista{grid-template-columns:minmax(0,1fr)}.dos>*,.cab>*{min-width:0}body.dentro th,body.dentro td{padding-left:7px;padding-right:7px}body.dentro th{white-space:normal}body.dentro{background:transparent}body.dentro header{display:none}body.dentro .caja{background:#15161dd9}body.dentro main{padding:0 26px;max-width:1100px}
+@media(max-width:820px){body.dentro main{padding:0 16px}}</style></head><body>
+<header><div class="in"><div class="sup"><h1>TraderMente</h1><span class="sim">Dinero simulado</span><span class="est" id="est" role="status">Cargando…</span>
+<button class="b" id="pausa">Pausar</button></div><nav role="tablist" id="nav"></nav></div></header>
+<main id="m"></main><div id="toast" role="alert"></div>
+<script>
+const LL="__LLAVE__";const NB=LL=="NUBE",ruta=p=>NB?p.replace("/api/","datos/")+".json?t="+Math.floor(Date.now()/60000):p,mandos=()=>D&&D.repo?`https://github.com/${D.repo}/actions/workflows/tradermente.yml`:"#";let D=null,tab=location.hash.slice(1)||"hoy",gA="BTC-USD",gR="swing",filtro="todas",pend=null;
+if(window.parent!==window)document.body.classList.add("dentro");
+const $=s=>document.querySelector(s),esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=x=>(x<0?"−":"")+"$"+Math.abs(x).toLocaleString("es-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sig=x=>`<span class="${x>=0?"mas":"men"}">${x>=0?"+":""}${usd(x)}</span>`,pct=(x,d=1)=>(x>=0?"+":"−")+Math.abs(x*100).toFixed(d)+"%",pctc=(x,d)=>`<span class="${x>=0?"mas":"men"}">${pct(x,d)}</span>`;
+const pr=x=>x==null?"–":x>=1000?x.toLocaleString("es-US",{maximumFractionDigits:0}):x>=1?x.toFixed(2):x.toPrecision(4);
+const hora=t=>new Date(t*1000).toLocaleString("es",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}),fecha=t=>new Date(t*1000).toLocaleDateString("es",{day:"numeric",month:"short",year:"2-digit"});
+const CL={cripto:"Cripto",accion:"Acciones",etf:"ETF"},RI={swing:"Tranquilo",rapido:"Rápido"};
+const NOTA={aprobada:["✓","var(--bien)"],"a prueba":["◐","var(--ojo)"],reprobada:["✕","var(--mal)"],"pocos datos":["–","var(--t2)"]};
+const nota=n=>`<span class="nota"><b style="color:${NOTA[n][1]}" aria-hidden="true">${NOTA[n][0]}</b>${n[0].toUpperCase()+n.slice(1)}</span>`;
+const TABS=[["hoy","Hoy"],["graficas","Gráficas"],["radar","Radar del mercado"],["mente","Lo que aprendió"],["escuela","Escuela de videos"],["reglas","Reglas y notas"]];
+async function api(p,c){const r=await fetch(ruta(p),{method:c?"POST":"GET",headers:{"X-Llave":LL,...(c?{"Content-Type":"application/json"}:{})},body:c?JSON.stringify(c):undefined});const j=await r.json();if(!r.ok)throw Error(j.error||"error");return j}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",6000)}
+async function haz(c){if(NB){open(mandos(),"_blank","noopener");return}try{toast((await api("/api/accion",c)).ok);await carga()}catch(e){toast(e.message)}}
+async function carga(){try{D=await api("/api/todo");pinta()}catch(e){$("#est").textContent=NB?"No pude cargar los datos. Revisa tu internet.":"Sin conexión con el programa. ¿Cerraste la ventana negra?"}}
+function pinta(){
+ $("#est").textContent=D.haciendo?"Ahora: "+D.haciendo+"…":D.freno?"Freno de emergencia puesto":D.pausa?"En pausa":D.ultima?"Última revisión "+hora(D.ultima):"Preparándose";
+ $("#pausa").textContent=D.pausa?"Reanudar":"Pausar";
+ $("#nav").innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k==tab}" data-t="${k}">${n}</button>`).join("");
+ const act=document.activeElement;if(act&&["INPUT","SELECT"].includes(act.tagName)&&$("#m").contains(act))return;
+ const ab=[...document.querySelectorAll("details[open]")].map(d=>d.dataset.k);
+ $("#m").innerHTML=V[tab]()+`<footer>Es un simulador para aprender: no usa dinero real ni puede hacerlo. Los resultados del pasado no garantizan nada en el futuro, y esto no es asesoría financiera.</footer>`;
+ document.querySelectorAll("details").forEach(d=>{if(ab.includes(d.dataset.k))d.open=true});
+ if(tab=="hoy")linea($("#gv"));if(tab=="graficas")trae()}
+const LLA=()=>NB?`<div class="aviso"><b>Conecta su cerebro de IA.</b> Ya analiza y opera con sus reglas, pero para ver videos y leer noticias necesita tu llave de Gemini. Es gratis: créala en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" style="color:var(--s1)">aistudio.google.com/apikey</a>. Después <a href="https://github.com/${esc(D.repo)}/settings/secrets/actions/new" target="_blank" rel="noreferrer" style="color:var(--s1)">guárdala en GitHub</a> con el nombre <b>GEMINI_API_KEY</b>. Ahí queda secreta: no sale en esta página.</div>`:`<div class="aviso"><b>Conecta su cerebro de IA.</b> Ya analiza y opera con sus reglas, pero para ver videos y leer noticias necesita tu llave de Gemini. Es gratis: créala en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" style="color:var(--s1)">aistudio.google.com/apikey</a> y pégala aquí. Se guarda solo en tu PC.<form id="fl" class="fila" style="margin-top:10px"><input id="ul" type="password" autocomplete="off" placeholder="Pega tu llave de Gemini" aria-label="Llave de Gemini"><button class="b">Guardar y probar</button></form></div>`;
+const MAN=`<button class="b" data-a='{}'>Darle una orden</button><span class="sub">Se abre GitHub: toca <b>Run workflow</b> y escoge revisar, pausar, seguir o estudiar. Solo tú puedes, con tu cuenta.</span>`;
+const V={
+hoy(){const g=D.total-D.capital,c=D.cuenta,falta=!D.tiene.gemini;
+ let h="";
+ if(D.freno)h+=`<div class="aviso rojo"><b>Freno de emergencia.</b> ${esc(D.freno)} Sigue cuidando lo que tiene, pero no compra nada. <div style="margin-top:9px"><button class="b" data-a='{"que":"quitar_freno"}'>Quitar el freno y seguir</button>${NB?" En GitHub escoge <b>quitar el freno</b>.":""}</div></div>`;
+ if(!D.estudio)h+=`<div class="aviso"><b>Primer estudio en marcha.</b> Está bajando años de historia y poniéndole nota a cada regla. Tarda unos minutos y después empieza a operar.</div>`;
+ if(falta)h+=LLA();
+ h+=`<div class="cab"><section class="caja"><div class="sub">Vale ahora</div><div class="gran">${usd(D.total)}</div><div>${sig(g)} <span class="sub">(${pct(g/D.capital,2)}) desde ${fecha(D.inicio)}</span></div>
+ <dl><dt>Ritmo tranquilo</dt><dd>${usd(D.partes.swing)}</dd><dt>Ritmo rápido</dt><dd>${usd(D.partes.rapido)}</dd><dt>Operaciones cerradas</dt><dd>${c.n}</dd><dt>Ganadas</dt><dd>${c.n?Math.round(100*c.g/c.n)+"%":"–"}</dd><dt>Bajada desde su mejor punto</dt><dd>${pct(Math.min(0,D.total/(D.pico||D.total)-1),1)}</dd><dt>Se frena solo en</dt><dd>−${Math.round(D.guardia.caida_maxima*100)}%</dd></dl></section>
+ <section class="caja"><h3>¿Le gana a comprar y quedarse quieto?</h3><div class="sub" style="margin-bottom:8px">Los mismos ${usd(D.capital)} puestos el primer día en cada cosa</div><div id="gv" class="gr"></div></section></div>`;
+ const L=D.latido;if(L){const lis=D.cerca.filter(x=>x.lista),cer=D.cerca.filter(x=>!x.lista).slice(0,8),fila=x=>`<tr><td><b>${esc(x.activo)}</b></td><td>${esc(x.regla)}</td><td>${x.lista?"Todo listo: decide cuando abra la bolsa":"Falta que "+x.que.map(esc).join(" y que ")}</td><td class="n">${x.cumple} de ${x.total}</td></tr>`;
+ h+=`<h2>Qué está haciendo</h2><div class="caja"><p style="margin:0 0 10px">Hoy lleva <b>${L.revisiones}</b> revisiones y <b>${L.comprobaciones.toLocaleString("es-US")}</b> comprobaciones. La bolsa está ${L.bolsa?"<b>abierta</b>":"<b>cerrada</b>, así que ahora solo puede operar cripto"}.</p><div class="dia">${L.ultimas.slice(0,5).map(u=>`<time>${hora(u.t)}</time><div>Comprobó ${u.n} combinaciones de regla y activo: ${u.senales?u.senales+(u.senales==1?" señal":" señales"):"ninguna señal de compra"}${u.listas?`, ${u.listas} en espera de que abra la bolsa`:""}.</div>`).join("")}</div></div>
+ <h2>Lo más cerca de comprar</h2>`+(lis.length+cer.length?`<div class="tabla caja"><table><tr><th>Activo</th><th>Regla</th><th>Qué le falta</th><th class="n">Condiciones</th></tr>${[...lis,...cer].map(fila).join("")}</table></div>`:`<div class="vacio">Nada cerca por ahora.</div>`)}
+ h+=`<h2>Lo que tiene comprado</h2>`+(D.abiertas.length?`<div class="tabla caja"><table><tr><th>Activo</th><th>Ritmo</th><th class="n">Invertido</th><th class="n">Compró a</th><th class="n">Ahora</th><th class="n">Stop</th><th class="n">Si vendiera hoy</th></tr>${D.abiertas.map(o=>`<tr><td><b>${esc(o.activo)}</b><details data-k="o${o.id}"><summary class="sub">¿Por qué?</summary><ul>${o.porque.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></details></td><td>${RI[o.ritmo]}</td><td class="n">${usd(o.cant*o.ent)}</td><td class="n">${pr(o.ent)}</td><td class="n">${pr(o.precio)}</td><td class="n">${pr(o.stop)}</td><td class="n">${sig(o.ahora)}</td></tr>`).join("")}</table></div>`:`<div class="vacio">Nada por ahora. Solo compra cuando una regla con buena nota da señal, y puede pasar días sin hacerlo.</div>`);
+ h+=`<h2>Diario</h2><div class="caja dia">${D.diario.slice(0,25).map(x=>`<time>${hora(x.t)}</time><div>${esc(x.texto)}</div>`).join("")}</div>
+ <div class="fila" style="margin-top:14px">${NB?MAN:`<button class="b" data-a='{"que":"revisar"}'>Revisar el mercado ahora</button><button class="b" data-a='{"que":"estudiar"}'>Estudiar ahora</button><button class="b" data-a='{"que":"telegram"}'>Probar Telegram</button>`}</div>`;return h},
+graficas(){const l=gR=="rapido"?{"Ritmo rápido":D.rapidos}:Object.fromEntries(Object.entries(D.activos).map(([k,v])=>[CL[k],v]));
+ return `<div class="fila" style="margin-top:22px"><label>Activo <select id="sa">${Object.entries(l).map(([g,v])=>`<optgroup label="${g}">${v.map(a=>`<option ${a==gA?"selected":""}>${esc(a)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+ <label>Velas <select id="sr"><option value="swing" ${gR=="swing"?"selected":""}>De 1 día</option><option value="rapido" ${gR=="rapido"?"selected":""}>De 1 hora</option></select></label><span id="gi" class="sub"></span></div>
+ <div class="caja" style="margin-top:12px"><div class="ley"><span>Vela hueca: subió</span><span>Vela llena: bajó</span><span><i style="background:var(--s1)"></i>Media de 50</span><span><i style="background:var(--s2)"></i>Media de 200</span><span>▲ compró</span><span>▼ vendió</span></div><div id="gc" class="gr" style="min-height:380px"></div></div>`},
+radar(){const r=D.radar;if(!r)return `<div class="vacio">El radar aparece después del primer estudio.</div>`;
+ const f=r.filas.filter(x=>filtro=="todas"||x.clase==filtro);
+ return `<div class="fila" style="margin-top:22px"><label>Ver <select id="sf">${[["todas","Todo el mercado"],...Object.entries(CL)].map(([k,n])=>`<option value="${k}" ${k==filtro?"selected":""}>${n}</option>`).join("")}</select></label><span class="sub">Fuerza de 0 a 100: tendencia, subida reciente y cercanía a su máximo. Lo más fuerte de hoy no siempre sigue subiendo.</span></div>
+ <div class="tabla caja" style="margin-top:12px"><table><tr><th>Activo</th><th>Tipo</th><th>Fuerza</th><th class="n">Precio</th><th class="n">1 mes</th><th class="n">6 meses</th><th class="n">Desde su máximo</th><th>Tendencia larga</th></tr>${f.map(x=>`<tr><td><b>${esc(x.activo)}</b> <span class="sub">${esc(x.nombre)}</span></td><td>${CL[x.clase]}</td><td><div class="fila" style="flex-wrap:nowrap"><div class="barra"><i style="width:${x.fuerza}%"></i></div><span style="font-family:var(--num)">${x.fuerza}</span></div></td><td class="n">${pr(x.precio)}</td><td class="n">${pctc(x.mes)}</td><td class="n">${pctc(x.semestre)}</td><td class="n">${pct(x.del_maximo)}</td><td>${x.sobre200?"▲ Sube":"▼ Baja"}</td></tr>`).join("")}</table></div>`},
+mente(){const L=D.lecciones,g=(t,f)=>{const x=L.filter(f);return `<h2>${t}</h2>`+(x.length?`<div class="caja"><ul>${x.slice(0,25).map(l=>`<li>${esc(l.texto)}</li>`).join("")}</ul></div>`:`<div class="vacio">Todavía nada.</div>`)},F=D.fantasmas;
+ return g("Lo que vivió y aprendió",l=>l.activa&&l.origen=="vivido")+`<div class="dos"><div>${g("Situaciones que evita",l=>l.activa&&l.tipo=="evitar"&&l.origen=="historia")}</div><div>${g("Situaciones que funcionan mejor",l=>l.activa&&l.tipo=="funciona")}</div></div>
+ <h2>¿Hace bien en evitarlas?</h2><p class="sub" style="max-width:75ch">Cuando la memoria le impide una compra, la sigue de mentira para comprobar si acertó. Van ${F.n||0} seguidas y ${F.c||0} terminadas${F.c?`; en ${F.bien||0} hizo bien en no comprar`:""}. Si se equivoca muchas veces, borra la lección.</p>
+ <h2>Operaciones cerradas y su autopsia</h2>`+(D.cerradas.length?`<div class="tabla caja"><table><tr><th>Cuándo</th><th>Activo</th><th>Regla</th><th class="n">Resultado</th><th>Qué pasó</th></tr>${D.cerradas.map(o=>`<tr><td class="sub">${hora(o.t_sal)}</td><td><b>${esc(o.activo)}</b></td><td>${esc(o.regla)}</td><td class="n">${sig(o.dinero||0)}<br>${pctc(o.ret)}</td><td>${esc(o.autopsia)}</td></tr>`).join("")}</table></div>`:`<div class="vacio">Aún no ha cerrado ninguna.</div>`)},
+escuela(){return (D.tiene.gemini?NB?"":`<details data-k="cam" style="margin-top:22px"><summary class="sub">Cambiar la llave de Gemini</summary>${LLA().replace("<b>Conecta su cerebro de IA.</b> Ya analiza y opera con sus reglas, pero para ver videos y leer noticias necesita tu llave de Gemini. Es gratis: créala","<b>Llave nueva.</b> Reemplaza la que tiene ahora. Créala")}</details>`:LLA())+`<h2 style="margin-top:22px">Enséñale con un video</h2>${NB?`<div class="fila"><button class="b" data-a='{}'>Darle un video</button><span class="sub">En GitHub toca <b>Run workflow</b> y pega ahí el enlace de YouTube.</span></div>`:`<form id="fv" class="fila"><input id="uv" placeholder="Pega un enlace de YouTube" aria-label="Enlace de YouTube"><button class="b">Agregar</button></form>`}
+ <p class="sub" style="max-width:75ch">Mira el video, saca las reglas que se puedan medir y las prueba con años de precios reales. Lo que no pasa el examen no se usa, por bonito que suene. ${D.canales.length?`También sigue ${D.canales.length} canal(es).`:`Para que siga canales solo, escríbelos en <b>canales_youtube</b> dentro de config.json.`}</p>`+
+ (D.videos.length?`<div class="lista">${D.videos.map(v=>{const j=v.json;return `<div class="caja"><h3>${esc(v.titulo)}</h3><div class="sub">${esc(v.canal)} · ${v.estado=="visto"?"Visto "+hora(v.t):v.estado=="fallo"?"No lo pudo ver: "+esc(j.error):"En la fila"}${j.confianza!=null?` · Confianza ${esc(j.confianza)} de 10`:""}</div>
+ ${j.resumen?`<p>${esc(j.resumen)}</p>`:""}${j.alertas&&j.alertas.length?`<p>⚠ <b>Ojo:</b> ${j.alertas.map(esc).join(" · ")}</p>`:""}
+ ${(j.reglas||[]).map(r=>`<div style="border-top:1px solid var(--raya);padding:9px 0"><b>${esc(r.nombre)}</b> <span class="sub">${esc(r.idea)}</span><div class="fila">${Object.entries(r.resultado||{}).map(([c,n])=>`<span>${CL[c]}: ${nota(n)}</span>`).join("")||"Sin datos suficientes"}</div></div>`).join("")}${v.estado=="visto"&&!(j.reglas||[]).length?`<p class="sub">No da ninguna regla concreta que se pueda medir.</p>`:""}</div>`}).join("")}</div>`:`<div class="vacio">Todavía no ha visto ningún video.</div>`)},
+reglas(){return `<p class="sub" style="max-width:78ch;margin-top:22px">Cada regla se prueba con comisiones en dos partes: estudia el 70% más viejo de la historia y hace el examen con el 30% más nuevo, que no había visto. <b>Aprobada</b>: usa el riesgo normal. <b>A prueba</b>: compra poquito. <b>Reprobada</b>: no compra. “Ventaja” es lo que gana por operación por encima de solo tener el activo ese mismo tiempo.</p><div class="lista">${D.estrategias.map(e=>`<div class="caja"><div class="fila"><h3>${esc(e.nombre)}</h3><span class="sub">${RI[e.ritmo]} · ${{base:"De fábrica",video:"Aprendida de un video",evolucion:"La inventó mejorando otra",lectura:"Aprendida leyendo"}[e.origen]}${e.fuente?` · <a href="${esc(e.fuente.url)}" target="_blank" rel="noreferrer" style="color:var(--s1)">${esc(e.fuente.fuente)}</a>`:""}</span></div><div class="sub">${esc(e.idea)}</div>
+ <details data-k="e${esc(e.id)}"><summary class="sub">Cómo decide</summary><ul><li><b>Compra</b> cuando ${e.entrada.map(esc).join(" y ")}.</li><li><b>Vende</b> cuando ${e.salida.map(esc).join(" o ")||"se acaba el tiempo"}${e.max_velas?`, o a las ${e.max_velas} velas`:""}.</li><li><b>Stop</b> a ${e.stop} veces el movimiento normal${e.sigue?", y sube con el precio":""}.</li></ul></details>
+ <div class="tabla"><table><tr><th>Mercado</th><th>Nota</th><th class="n">Casos</th><th class="n">Acierto</th><th class="n">Por operación (estudio)</th><th class="n">Por operación (examen)</th><th class="n">Ventaja (examen)</th></tr>${Object.entries(e.notas).map(([c,n])=>`<tr><td>${CL[c]}</td><td>${nota(n.nota)}</td><td class="n">${n.total.n}</td><td class="n">${Math.round(n.total.acierto*100)}%</td><td class="n">${pctc(n.estudio.media,2)}</td><td class="n">${pctc(n.examen.media,2)}</td><td class="n">${pctc(n.examen.ventaja,2)}</td></tr>`).join("")}</table></div></div>`).join("")}</div>`}};
+function marcas(a,b,n){const p=Math.pow(10,Math.floor(Math.log10((b-a)/n||1))),f=[1,2,2.5,5,10].find(x=>(b-a)/(x*p)<=n)||10,s=f*p,r=[];for(let x=Math.ceil(a/s)*s;x<=b;x+=s)r.push(x);return r}
+function linea(el){const v=D.valor;if(v.length<2){el.innerHTML=`<div class="vacio">La gráfica empieza a dibujarse después de las primeras revisiones.</div>`;return}
+ const b=v.find(x=>x.spy&&x.btc)||v[0],S=[["TraderMente","var(--s1)",v.map(x=>x.total)],["S&P 500","var(--s2)",v.map(x=>x.spy&&b.spy?D.capital*x.spy/b.spy:null)],["Bitcoin","var(--s3)",v.map(x=>x.btc&&b.btc?D.capital*x.btc/b.btc:null)]];
+ const W=el.clientWidth||600,H=250,I=48,R=8,al=S.flatMap(s=>s[2]).filter(x=>x!=null);let a=Math.min(...al),z=Math.max(...al);const m=Math.max((z-a)*.08,1);a-=m;z+=m;
+ const t0=v[0].t,t1=v.at(-1).t||1,X=t=>I+(W-I-R)*(t-t0)/((t1-t0)||1),Y=y=>10+(H-34)*(z-y)/(z-a);
+ el.innerHTML=`<div class="ley">${S.map(s=>`<span><i style="background:${s[1]}"></i>${s[0]} ${usd(s[2].findLast(x=>x!=null)??0)}</span>`).join("")}</div><svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Valor en el tiempo">${marcas(a,z,4).map(y=>`<line x1="${I}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--raya)"/><text x="${I-7}" y="${Y(y)+4}" text-anchor="end">$${+y.toFixed(1)}</text>`).join("")}<text x="${I}" y="${H-5}">${hora(t0)}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${hora(t1)}</text>${S.slice().reverse().map(s=>`<path fill="none" stroke="${s[1]}" stroke-width="2" stroke-linejoin="round" d="${s[2].map((y,i)=>y==null?"":(i&&s[2][i-1]!=null?"L":"M")+X(v[i].t).toFixed(1)+" "+Y(y).toFixed(1)).join("")}"/>`).join("")}<line class="cr" y1="10" y2="${H-24}" stroke="var(--t2)" visibility="hidden"/></svg><div class="tip"></div>`;
+ raton(el,x=>{let k=0;v.forEach((q,i)=>{if(Math.abs(X(q.t)-x)<Math.abs(X(v[k].t)-x))k=i});return[X(v[k].t),`<b>${hora(v[k].t)}</b><br>`+S.map(s=>s[2][k]==null?"":`${s[0]}: ${usd(s[2][k])}`).filter(Boolean).join("<br>")]})}
+function raton(el,f){const sv=el.querySelector("svg"),tp=el.querySelector(".tip"),cr=el.querySelector(".cr");
+ sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),[x,h]=f(e.clientX-r.left);cr.setAttribute("x1",x);cr.setAttribute("x2",x);cr.setAttribute("visibility","visible");tp.innerHTML=h;tp.style.display="block";tp.style.top="40px";tp.style.left=(x>r.width/2?x-tp.offsetWidth-12:x+12)+"px"};
+ sv.onpointerleave=()=>{tp.style.display="none";cr.setAttribute("visibility","hidden")}}
+async function trae(){const k=gR+"/"+gA;pend=k;try{const d=await api("/api/velas/"+k);if(pend!=k||tab!="graficas")return;velas(d)}catch(e){const g=$("#gc");if(g)g.innerHTML=`<div class="vacio">No pude traer esa gráfica: ${esc(e.message)}</div>`}}
+function velas(d){const el=$("#gc"),v=d.v,W=el.clientWidth||900,H=390,I=8,R=62,n=v.length,an=(W-I-R)/n,X=i=>I+an*(i+.5);
+ $("#gi").textContent=`${d.nombre} · ${pr(d.precio)} · ${d.viejo?"datos guardados, sin conexión":d.abierto?"mercado abierto":"mercado cerrado"}`;
+ const al=v.flatMap(x=>[x[2],x[3]]).concat(d.m50,d.m200).filter(x=>x!=null);let a=Math.min(...al),z=Math.max(...al);const mg=(z-a)*.05;a-=mg;z+=mg;const Y=y=>8+(H-32)*(z-y)/(z-a);
+ const pos=t=>{let k=-1;v.forEach((x,i)=>{if(x[0]<=t)k=i});return k},mk=(t,p,c,s)=>{const i=pos(t);if(i<0||t<v[0][0])return"";const y=Y(p);return `<path d="${s?`M${X(i)-7} ${y+16}h14l-7 -12z`:`M${X(i)-7} ${y-16}h14l-7 12z`}" fill="${c}" stroke="var(--caja)" stroke-width="2"/>`};
+ const ln=(m,c)=>`<path fill="none" stroke="${c}" stroke-width="2" d="${m.map((y,i)=>y==null?"":(i&&m[i-1]!=null?"L":"M")+X(i).toFixed(1)+" "+Y(y).toFixed(1)).join("")}"/>`;
+ const ab=d.ops.find(o=>!o.t_sal);
+ el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Velas de ${esc(d.activo)}">${marcas(a,z,6).map(y=>`<line x1="${I}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--raya)"/><text x="${W-R+7}" y="${Y(y)+4}">${pr(y)}</text>`).join("")}
+ ${[0,.25,.5,.75].map(f=>{const i=Math.floor(n*f);return `<text x="${X(i)}" y="${H-5}">${gR=="swing"?fecha(v[i][0]):hora(v[i][0])}</text>`}).join("")}
+ ${v.map((x,i)=>{const u=x[4]>=x[1],c=u?"var(--bien)":"var(--mal)",w=Math.max(1.5,an-2),y=Y(Math.max(x[1],x[4])),h=Math.max(1,Math.abs(Y(x[1])-Y(x[4])));return `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(x[2])}" y2="${Y(x[3])}" stroke="${c}"/><rect x="${X(i)-w/2}" y="${y}" width="${w}" height="${h}" fill="${u?"var(--caja)":c}" stroke="${c}"/>`}).join("")}${ln(d.m200,"var(--s2)")}${ln(d.m50,"var(--s1)")}
+ ${ab?`<line x1="${I}" x2="${W-R}" y1="${Y(ab.stop)}" y2="${Y(ab.stop)}" stroke="var(--ojo)" stroke-dasharray="5 4"/><text x="${I+4}" y="${Y(ab.stop)-5}">Stop ${pr(ab.stop)}</text>`:""}
+ ${d.ops.map(o=>mk(o.t_ent,o.ent,"var(--t1)",1)+(o.t_sal?mk(o.t_sal,o.sal,"var(--t1)",0):"")).join("")}<line class="cr" y1="8" y2="${H-24}" stroke="var(--t2)" visibility="hidden"/></svg><div class="tip"></div>`;
+ raton(el,x=>{const i=Math.max(0,Math.min(n-1,Math.floor((x-I)/an))),q=v[i];return[X(i),`<b>${gR=="swing"?fecha(q[0]):hora(q[0])}</b><br>Abrió ${pr(q[1])}<br>Máximo ${pr(q[2])}<br>Mínimo ${pr(q[3])}<br>Cerró ${pr(q[4])}`]})}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t]"),a=e.target.closest("[data-a]");if(t){tab=t.dataset.t;history.replaceState(0,"","#"+tab);document.activeElement.blur();pinta();scrollTo(0,0)}if(a)haz(JSON.parse(a.dataset.a));if(e.target.id=="pausa")haz({que:"pausa",valor:!D.pausa})});
+document.addEventListener("change",e=>{const i=e.target.id,x=e.target.value;if(i=="sa")gA=x;else if(i=="sr"){gR=x;if(x=="rapido"&&!D.rapidos.includes(gA))gA=D.rapidos[0]}else if(i=="sf")filtro=x;else return;e.target.blur();pinta()});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id=="fl"){const l=$("#ul"),v=l.value.trim();if(v){l.value="";l.blur();toast("Guardando y probando la llave…");haz({que:"llave",valor:v})}return}const u=$("#uv");if(u.value.trim()){haz({que:"video",url:u.value});u.value="";u.blur()}});
+addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(V[t]&&t!=tab){tab=t;document.activeElement.blur();if(D)pinta();scrollTo(0,0)}});addEventListener("keydown",e=>{if(e.key=="Escape"&&window.parent!==window)window.parent.abrir("vivo")});
+addEventListener("resize",()=>{clearTimeout(carga.r);carga.r=setTimeout(()=>D&&pinta(),200)});
+if(!V[tab])tab="hoy";carga();setInterval(carga,NB?60000:15000);
+</script></body></html>

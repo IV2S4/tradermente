@@ -1,0 +1,32 @@
+{
+  "nombre": "TraderMente",
+  "dinero_simulado": 500,
+  "ritmos": {
+    "swing": {"nombre": "Tranquilo (dias o semanas)", "parte": 0.5, "vela": "1d", "historia": "10y"},
+    "rapido": {"nombre": "Rapido (horas)", "parte": 0.5, "vela": "1h", "historia": "730d"}
+  },
+  "activos": {
+    "cripto": ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "BNB-USD", "ADA-USD", "DOGE-USD", "LINK-USD", "AVAX-USD", "LTC-USD"],
+    "accion": ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "AMD", "NFLX", "JPM", "V", "LLY", "COST", "WMT", "KO", "XOM", "JNJ", "INTC", "DIS"],
+    "etf": ["SPY", "QQQ", "IWM", "DIA", "GLD", "TLT", "XLK", "XLE", "XLV", "EFA"]
+  },
+  "activos_rapidos": ["BTC-USD", "ETH-USD", "SOL-USD", "XRP-USD", "SPY", "QQQ", "IWM", "NVDA", "AAPL", "TSLA", "AMD", "META"],
+  "costo_por_lado": {"cripto": 0.005, "accion": 0.0005, "etf": 0.0003},
+  "guardia": {
+    "riesgo_aprobada": 0.01,
+    "riesgo_a_prueba": 0.004,
+    "maximo_por_posicion": 0.25,
+    "maximo_por_clase": 0.60,
+    "maximo_posiciones_por_ritmo": 5,
+    "perdida_diaria_maxima": 0.03,
+    "caida_maxima": 0.15,
+    "compra_minima": 5
+  },
+  "minutos_entre_revisiones": 10,
+  "hora_de_estudio": 6,
+  "modelo_gemini": "gemini-3.5-flash-lite",
+  "videos_por_dia": 25,
+  "canales_youtube": ["@QuantifiedStrategies", "@FinancialWisdom"],
+  "busquedas_youtube": ["swing trading strategy backtest", "estrategia de trading con backtest"],
+  "puerto_panel": 8790
+}
