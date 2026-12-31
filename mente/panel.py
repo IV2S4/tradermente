@@ -37,7 +37,7 @@ def todo(eco):
     notas = m.notas()
     ests = []
     for e in m.estrategias():
-        ests.append({"id": e["id"], "nombre": e["nombre"], "ritmo": e["ritmo"], "idea": e["idea"], "origen": e["origen"], "fuente": eco.lecturas.get(e["id"]),
+        ests.append({"id": e["id"], "nombre": e["nombre"], "ritmo": e["ritmo"], "idea": e["idea"], "origen": e["origen"], "apagada": eco.apagada(e), "fuente": eco.lecturas.get(e["id"]),
                      "entrada": [reglas.explicar(c) for c in e["entrada"]], "salida": [reglas.explicar(c) for c in e["salida"]],
                      "stop": e["stop_atr"], "max_velas": e["max_velas"], "sigue": e["stop_sigue"],
                      "notas": {c: notas[(e["id"], c)] for c in cfg["activos"] if (e["id"], c) in notas}})

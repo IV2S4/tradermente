@@ -20,7 +20,8 @@ PIEZA (texto): "precio", "abre", "alto", "bajo", "volumen", "macd", "macd_senal"
 o con periodo de 2 a 250: "sma:50", "ema:21", "rsi:14", "atr:14", "max:20" (máximo de las 20 velas anteriores),
 "min:10", "banda_alta:20", "banda_baja:20", "volumen_medio:20", "cambio:10" (% de cambio en 10 velas),
 "williams:2" (Williams %R, de -100 a 0), "precio_antes:1" (el cierre de la vela anterior; precio_antes:3 = hace 3 velas).
-Nunca compares una pieza consigo misma. Si el video usa algo que no existe aqui, NO lo cambies por otra cosa: omite esa regla."""
+Nunca compares una pieza consigo misma. Si el video usa algo que no existe aqui, NO lo cambies por otra cosa: omite esa regla.
+Las piezas solo ven UN activo: si la estrategia usa un ratio entre dos activos, rotacion entre activos, noticias o calendario, omite esa regla."""
 
 
 def _gemini(cfg, partes, espera=120, extra=None):

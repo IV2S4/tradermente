@@ -149,6 +149,11 @@ n["total"].update(n=50, acierto=0.6, t_ventaja=9)
 eco.mem.x("DELETE FROM notas")
 eco.mem.x("INSERT INTO notas VALUES('fija','etf','aprobada',?,0)", json.dumps(n))
 ctx = simulador.contexto(eco.serie("SPY", "swing")[0], 1199, eco.termometros()["etf"])
+cfg["reglas_apagadas"] = {"fija": "prueba"}
+eco.buscar()
+ver("una regla apagada no compra, pero sigue ahí para vender", not eco.abiertas() and any(x["id"] == "fija" for x in eco.mem.estrategias())
+    and eco.apagada({"id": "fija_v2", "padre": "fija"}))
+cfg["reglas_apagadas"] = {}
 eco.vuelta()
 ab = eco.abiertas()
 ver("compra cuando hay senal", len(ab) == 1 and ab[0]["activo"] == "SPY" and any("COMPRÉ" in t for t in enviados))

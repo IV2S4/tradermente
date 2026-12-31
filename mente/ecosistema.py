@@ -55,6 +55,11 @@ class Ecosistema:
             return list(self.cfg["activos_rapidos"])
         return [a for l in self.cfg["activos"].values() for a in l]
 
+    def apagada(self, e):
+        """Reglas que ya no compran (ni sus versiones). Siguen sabiendo vender lo que compraron."""
+        ap = self.cfg.get("reglas_apagadas") or {}
+        return ap.get(e["id"]) or ap.get(e.get("padre"))
+
     def costo(self, clase):
         return self.cfg["costo_por_lado"][clase]
 
@@ -226,8 +231,10 @@ class Ecosistema:
             self.mem.x("UPDATE videos SET estado='visto', json=?, t=? WHERE id=?", json.dumps(r), time.time(), v["id"])
             pasaron = sum(any(x in ("aprobada", "a prueba") for x in e["resultado"].values()) for e in r["reglas"])
             n = len(r["reglas"])
+            poco = all(x == "pocos datos" for e in r["reglas"] for x in e["resultado"].values())
             if n:
-                que = "saqué %d %s y %s" % (n, "regla" if n == 1 else "reglas", "ninguna pasó el examen" if not pasaron
+                que = "saqué %d %s y %s" % (n, "regla" if n == 1 else "reglas", "faltan casos para juzgarla" if n == 1 and poco
+                                            else "ninguna pasó el examen" if not pasaron
                                             else "1 pasó a prueba" if pasaron == 1 else "%d pasaron a prueba" % pasaron)
             else:
                 que = "no daba reglas que se puedan medir"
@@ -242,7 +249,7 @@ class Ecosistema:
         todas = self.mem.estrategias()
         con_hija = {e["padre"] for e in todas if e["origen"] == "evolucion"}
         for e in todas:
-            if e["origen"] == "evolucion" or e["id"] in con_hija or e["id"] in (self.mem.dame("intentadas") or []):
+            if self.apagada(e) or e["origen"] == "evolucion" or e["id"] in con_hija or e["id"] in (self.mem.dame("intentadas") or []):
                 continue
             self.haciendo = "mejorando " + e["nombre"]
             variantes = []
@@ -380,6 +387,8 @@ class Ecosistema:
         notas, term = self.mem.notas(), self.termometros()
         ahora, cand = time.time(), []
         for e in self.mem.estrategias():
+            if self.apagada(e):
+                continue
             ritmo, vela = e["ritmo"], self.cfg["ritmos"][e["ritmo"]]["vela"]
             for a in self.universo(ritmo):
                 c = clase_de(a, self.cfg)
@@ -466,6 +475,8 @@ class Ecosistema:
         notas, term, filas, n = self.mem.notas(), self.termometros(), [], 0
         tengo = {(o["ritmo"], o["activo"]) for o in self.abiertas()}
         for e in self.mem.estrategias():
+            if self.apagada(e):
+                continue
             for a in self.universo(e["ritmo"]):
                 c = clase_de(a, self.cfg)
                 n += 1

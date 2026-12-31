@@ -26,6 +26,9 @@
   "hora_de_estudio": 6,
   "modelo_gemini": "gemini-3.5-flash-lite",
   "videos_por_dia": 25,
+  "reglas_apagadas": {
+    "video_UURZzdzdxTQ_1": "El video comparaba materias primas con acciones y esta regla no hace eso."
+  },
   "canales_youtube": ["@QuantifiedStrategies", "@FinancialWisdom"],
   "busquedas_youtube": ["swing trading strategy backtest", "estrategia de trading con backtest"],
   "puerto_panel": 8790
