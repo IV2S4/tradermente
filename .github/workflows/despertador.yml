@@ -1,0 +1,30 @@
+name: Despertador
+# El reloj de GitHub puede tardar horas. Por eso cada revision deja puesta esta alarma:
+# espera en el ambiente "espera" (sin gastar una maquina) y llama a la proxima revision.
+# Solo puede haber una alarma puesta: la nueva reemplaza a la anterior.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: despertador
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+
+jobs:
+  llamar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: espera
+    steps:
+      - name: Llamar a la próxima revisión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5; do
+            gh workflow run tradermente.yml --ref main -R "$GITHUB_REPOSITORY" -f orden=revisar && exit 0
+            sleep 20
+          done
+          exit 1

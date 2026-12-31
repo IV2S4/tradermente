@@ -1,8 +1,9 @@
 name: TraderMente
-run-name: ${{ github.event_name == 'schedule' && 'Revisión automática' || 'Orden tuya' }}
+run-name: "Revisión: ${{ inputs.orden || 'revisar' }}"
 
 on:
   schedule:
+    # Seguro por si se rompe la cadena del despertador
     - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
@@ -87,8 +88,17 @@ jobs:
         id: pagina
         uses: actions/deploy-pages@v4
 
+      - name: Poner la alarma de la próxima revisión
+        if: always()
+        run: |
+          for i in 1 2 3; do
+            gh workflow run despertador.yml --ref main -R "$GITHUB_REPOSITORY" && exit 0
+            sleep 10
+          done
+          exit 1
+
       - name: Mantener vivo el horario
         # GitHub apaga los horarios de proyectos sin actividad; esto lo renueva
-        if: github.event_name == 'schedule'
+        if: always()
         continue-on-error: true
         run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/tradermente.yml/enable"

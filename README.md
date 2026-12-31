@@ -5,7 +5,7 @@ Un simulador de trading que estudia, decide, se equivoca y aprende. **Solo usa d
 - Revisa cripto, acciones de EE. UU. y ETF con precios reales.
 - Prueba cada regla con años de historia y comisiones antes de usarla.
 - Ve videos de YouTube con Gemini, saca reglas y las pone a examen.
-- GitHub lo llama cada 15 minutos aproximadamente (`.github/workflows/tradermente.yml`). Su memoria vive en la rama `memoria`.
+- Se despierta cada 15 minutos aproximadamente: cada revisión (`tradermente.yml`) deja puesta la alarma de la próxima (`despertador.yml`). Su memoria vive en la rama `memoria`.
 
 ## Darle una orden
 
