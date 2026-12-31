@@ -11,7 +11,7 @@ import sys
 import time
 import traceback
 
-from mente import panel
+from mente import cerebro, panel
 from mente.base import DATOS, RAIZ, llaves
 from mente.ecosistema import Ecosistema
 
@@ -40,6 +40,27 @@ def obedecer(eco, orden, video):
             eco.agregar_video(video.strip())
     except Exception as e:
         eco.mem.anota("aviso", "No pude cumplir tu orden: %s" % str(e)[:150])
+
+
+def probar_llave(eco):
+    """Avisa en el diario cuando la llave de Gemini empieza a servir o deja de servir."""
+    if not llaves().get("GEMINI_API_KEY"):
+        eco.mem.pon("gemini_ok", None)
+        return
+    if eco.mem.dame("gemini_ok") is True:
+        return
+    try:
+        cerebro.probar(eco.cfg)
+        eco.mem.pon("gemini_ok", True)
+        eco.mem.anota("tu", "Me conectaste el cerebro de IA en la nube. Ya puedo ver videos y leer noticias.")
+        print("Gemini: funciona")
+    except Exception as e:
+        t = str(e)
+        print("Gemini: fallo", t[:200])
+        if any(x in t for x in ("API key", "API_KEY", "HTTP 400", "HTTP 401", "HTTP 403")):
+            if eco.mem.dame("gemini_ok") is not False:
+                eco.mem.anota("aviso", "Google no acepta la llave de Gemini que está en GitHub. Hay que revisarla.")
+            eco.mem.pon("gemini_ok", False)
 
 
 def trabajar(eco):
@@ -109,6 +130,7 @@ def main():
     if not os.path.exists(os.path.join(DATOS, "mente.db")) and not os.environ.get("EMPEZAR_DE_CERO"):
         sys.exit("No encontre la memoria (data/mente.db). Paro aqui para no empezar de cero por accidente.")
     eco, mal = Ecosistema(), False
+    probar_llave(eco)
     obedecer(eco, os.environ.get("ORDEN", ""), os.environ.get("VIDEO", ""))
     try:
         trabajar(eco)
